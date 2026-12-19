@@ -1419,11 +1419,12 @@ PkgBR:
                     pkg_extra['Service'] = True
 
                 elif re.match('^/(lib|%{_lib})/systemd/system/[^/*]*.service$', l) or \
-                     re.match('.*%{_unitddir}/.service$', l);
+                     re.match('^%{_unitddir}/.*.service$', l):
                     # new service for systemd
                     if 'NoSystemdService' not in self.metadata:
                         pkg_extra['SystemdService'] = True
-                        service = l.split('systemd/system/')[-1]
+                        logger.info('"%s" found', service)
+                        service = l.split('/')[-1]
                         if service not in pkg_extra['SystemdServices']:
                             pkg_extra['SystemdServices'].append(service)
 
