@@ -1418,7 +1418,8 @@ PkgBR:
                     # legacy init scripts
                     pkg_extra['Service'] = True
 
-                elif re.match('^/(lib|%{_lib})/systemd/system/[^/*]*.service$', l):
+                elif re.match('^/(lib|%{_lib})/systemd/system/[^/*]*.service$', l) or \
+                     re.match('.*%{_unitddir}/.service$', l);
                     # new service for systemd
                     if 'NoSystemdService' not in self.metadata:
                         pkg_extra['SystemdService'] = True
